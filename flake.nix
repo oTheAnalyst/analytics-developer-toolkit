@@ -19,7 +19,11 @@
     in
     {
       devShells = forEachPkgs (
-        pkgs: system: import ./modules/devShell.nix { inherit inputs pkgs;}
+        pkgs: system: {
+          basic = import ./devShells/basic.nix { inherit inputs pkgs; };
+          extra-utilz = import ./devShells/extra-utilz.nix { inherit inputs pkgs; };
+          full-shell = import ./devShells/full-shell.nix { inherit inputs pkgs; };
+        }
       );
       packages = forEachPkgs (
         pkgs: system: {

@@ -27,7 +27,9 @@ wrappers.lib.evalPackage (
       fish_config theme choose default
       eval (zellij setup --generate-auto-start fish | string collect) 
       ${lib.getExe starship} init fish | source
-      ${lib.getExe pkgs.nix-your-shell} fish | source
+      if command -q nix-your-shell
+        nix-your-shell fish | source
+      end
     '';
     completionFiles = { };
 
